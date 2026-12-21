@@ -161,11 +161,11 @@ class FileUploadControl extends UploadControl
 		}
 
 		$class = self::class;
-		Nette\Forms\Container::extensionMethod('addFileUpload', function (
+		$callback = function (
 			Nette\Forms\Container $container,
-			$name,
-			$maxFiles = null,
-			$maxFileSize = null
+			string $name,
+			?int $maxFiles = null,
+			?string $maxFileSize = null
 		) use (
 			$class,
 			$systemContainer,
@@ -195,7 +195,8 @@ class FileUploadControl extends UploadControl
 			$container->addComponent($component, $name);
 
 			return $component;
-		});
+		};
+		Nette\Forms\Container::extensionMethod('addFileUpload', $callback);
 	}
 
 	/**
@@ -516,7 +517,7 @@ class FileUploadControl extends UploadControl
 	/**
 	 * Vrátí nacachované hodnoty z controlleru.
 	 *
-	 * @return array<FileUpload>|NULL
+	 * @return array<int, FileUpload>|null
 	 */
 	public function getValue(): ?array
 	{
